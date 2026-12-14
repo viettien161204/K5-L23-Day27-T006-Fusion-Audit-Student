@@ -204,6 +204,48 @@ def no_support(ctx):
     return out
 
 
+@rule("floating")
+def floating(ctx):
+    """Branch B rule 1: cuboid bottom floating above or sinking below ground plane z = -1.8 m."""
+    th, out = ctx["th"], []
+    ground_z = th.get("ground_z", -1.8)
+    tol = th.get("float_tol_m", 0.35)
+    min_len = th.get("float_min_frames", 2)
+    for tid, rows in ctx["tracks"].items():
+        bad = [r["frame"] for r in rows if abs((r["z"] - r["h"] / 2) - ground_z) > tol]
+        for start, end in runs(bad, min_len):
+            worst = max(abs((r["z"] - r["h"] / 2) - ground_z) for r in rows if start <= r["frame"] <= end)
+            out.append(flag(ctx, "label", "floating", f"|z_bot - ground|={worst:.2f} m", "", tid, start, end))
+    return out
+
+
+@rule("point_drop")
+def point_drop(ctx):
+    """Branch B rule 2: LiDAR points inside cuboid drop sharply below the track's median."""
+    th, out = ctx["th"], []
+    ratio = th.get("point_drop_ratio", 0.30)
+    min_med = th.get("point_drop_min_median", 50)
+    min_len = th.get("point_drop_min_frames", 2)
+    clouds = {}
+    for tid, rows in ctx["tracks"].items():
+        counts = []
+        for row in rows:
+            f = row["frame"]
+            if f not in clouds:
+                clouds[f] = read_pcd_xyz(ctx["dir"] / f"lidar/{f:06d}.pcd")
+            cloud = clouds[f]
+            above_floor = cloud[cloud[:, 2] > row["z"] - row["h"] / 2 + 0.2]
+            counts.append((f, points_in_box(above_floor, row)))
+        med = float(np.median([c for _, c in counts])) if counts else 0.0
+        if med < min_med:
+            continue
+        bad = [f for f, c in counts if c < ratio * med]
+        for start, end in runs(bad, min_len):
+            worst = min(c for f, c in counts if start <= f <= end)
+            out.append(flag(ctx, "support", "point_drop", f"{worst} pts (<{int(ratio*100)}% of med {int(med)})", "", tid, start, end))
+    return out
+
+
 def rule_template(ctx):
     """Copy me (branch B). Rename, add @rule("your_name") above, add the name to rules_on.
 

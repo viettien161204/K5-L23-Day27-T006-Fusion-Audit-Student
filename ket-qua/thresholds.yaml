@@ -1,0 +1,16 @@
+# Day 27 · ngưỡng của nhóm (Nhánh C). Mỗi dòng một lý do lấy từ track_health_0N.csv.
+calib_deg: 0.5          # tiêu chí lô, không đổi
+calib_min_frames: 3     # lý do: tránh nhiễu đơn lẻ 1-2 frame (sequence_02 sạch chỉ lệch ngắn 1 frame), bắt bước nhảy bền vững >= 3 frame
+moving_px: 6.0          # lý do: ở sequence_02 sạch và các cam sạch, hiệu lệch xe chạy - xe đỗ <= 4 px; chọn 6.0 px tách rõ cam05 sequence_03 (trung vị 9.7 px)
+moving_speed_ms: 1.0    # lý do: track_health_01..04 tách hai cụm rõ rệt: xe đỗ 0.0-0.75 m/s, xe chạy 6.77-13.36 m/s
+size_cv: 0.05           # lý do: 38/41 track có size_cv = 0.0, 2 track seq03 là 0.021; ngưỡng 0.05 tách rõ track 3 seq01 (0.1111)
+yaw_jump_deg: 120       # lý do: 40/41 track có max_yaw_jump_deg = 0.0; ngưỡng 120 bắt rõ lỗi lật 180 deg ở track 2 seq03
+v_max_car_ms: 50        # lý do: tốc độ xe chạy thực tế trong track_health_01..04 tối đa 13.36 m/s; 50 m/s bắt lỗi nhảy vị trí / tráo ID (84 m/s)
+no_support_frames: 3    # lý do: lọc mất điểm LiDAR tạm thời 1-2 frame do che khuất, bắt rõ box ma kéo dài 8 frame (track 90 seq04)
+min_points: 10
+match_gate_px: 120
+ground_z: -1.8          # lý do: mặt đường chuẩn theo geometry; đáy box thực tế seq01..04 nằm trong [-1.90, -1.70] m
+float_tol_m: 0.35       # lý do: mọi box sạch lệch tối đa 0.10 m quanh ground_z; 0.35 m bắt lỗi hộp bay/chìm không báo nhầm
+point_drop_ratio: 0.30  # lý do: tỷ lệ min/median điểm LiDAR thấp nhất của track sạch là 0.66; 0.30 bắt tụt điểm đột ngột
+car_size_range: {l: [3.0, 6.0], w: [1.4, 2.3], h: [1.2, 2.2]}
+rules_on: [calib_step, moving_only, size_plausible, size_drift, implied_speed, no_support, floating, point_drop]
