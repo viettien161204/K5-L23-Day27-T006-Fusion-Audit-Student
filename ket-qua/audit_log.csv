@@ -9,3 +9,7 @@ sequence_03,12,4,cam01,P2,Xac nhan co implied_speed 84 m/s track 4 f11-12,Dung -
 sequence_03,12,6,cam01,P2,Xac nhan co implied_speed 84 m/s track 6 f11-12,Dung - track 6 nhay tu x=31.54m (f11) sang x=23.09m (f12) trao ID voi track 4 (LBL)
 sequence_04,0,5,cam01,P2,Xac nhan co size_plausible (l=9.50m vuot nguong Car 3.0-6.0m),Dung - box track 5 dai 9.50m phi ly so voi class Car tu frame 0-19 (LBL)
 sequence_04,4,90,cam01,P2,Xac nhan co no_support (<10 diem LiDAR tu frame 4-11),Dung - box ma track 90 khong co diem LiDAR nao (0 diem) tu frame 4-11 (LBL/MDL)
+sequence_05,12,4,cam01,P2,Xac nhan co calib_step cam01 f12-19 tren xe do,Dung - xe do track 4 lech 14.6 px tu f12 (trung vi xe do f12-19 la 13.4 px) xac nhan loi calibration (SNS)
+sequence_05,12,7,cam01,P2,So sanh xe chay cung f12 cam01 de tach calib vs dong bo,Dung - xe chay track 7 lech 10.9 px (trung vi xe chay f12-19 la 12.4 px) tuong duong xe do -> calibration (SNS)
+sequence_05,15,3,cam01,P2,Xac nhan co implied_speed 95 m/s track 3 f14-15,Dung - track 3 nhay tu (18.91; -6.07) f14 sang (13.63; 1.77) f15 trao ID voi track 8 (LBL)
+sequence_05,15,8,cam01,P2,Xac nhan co implied_speed 91 m/s track 8 f14-15,Dung - track 8 nhay tu (14.28; 1.79) f14 sang (18.88; -6.05) f15 trao ID voi track 3 (LBL)

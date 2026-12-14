@@ -1,0 +1,16 @@
+seq,cam,calib_step_frame,sync_signature,flags_confirmed,flags_false,main_root_cause,verdict,condition
+sequence_01,cam01,,khong,1,0,LBL,Rework,Chi sua rieng track 3 frame 10-19 (size_drift +25% ve l~4.35m; size_cv<=0.05); cam01 dat calib va dong bo
+sequence_01,cam03,8,khong,2,0,SNS,Rework,Hieu chinh lai calibration cam03 tu frame 8-19 (dua lech <0.5 deg / ~9 px) va sua track 3 frame 10-19
+sequence_01,cam05,,khong,1,0,LBL,Rework,Chi sua rieng track 3 frame 10-19 (size_drift +25% ve l~4.35m); cam05 dat calib va dong bo
+sequence_02,cam01,,khong,0,0,,Release,
+sequence_02,cam03,,khong,0,0,,Release,
+sequence_02,cam05,,khong,0,0,,Release,
+sequence_03,cam01,,khong,3,0,LBL,Rework,Chi sua track 2 frame 6-9 (lat yaw 180 deg) va tra dung ID track 4/6 tu frame 12; cam01 dat calib va dong bo
+sequence_03,cam03,,khong,3,0,LBL,Rework,Chi sua track 2 frame 6-9 (lat yaw 180 deg) va tra dung ID track 4/6 tu frame 12; cam03 dat calib va dong bo
+sequence_03,cam05,,co,4,0,SNS,Rework,Dong bo lai timestamp cam05 frame 0-9 (dua hieu moving-static <6 px) va sua nhan track 2; track 4/6
+sequence_04,cam01,,khong,2,0,LBL,Rework,Chi sua track 5 frame 0-19 (chieu dai l=9.50m ve dai Car 3.0-6.0m) va xoa box ma track 90 frame 4-11 (0 diem LiDAR); cam01 sach
+sequence_04,cam03,,khong,2,0,LBL,Rework,Chi sua track 5 frame 0-19 (chieu dai l=9.50m ve dai Car 3.0-6.0m) va xoa box ma track 90 frame 4-11 (0 diem LiDAR); cam03 sach
+sequence_04,cam05,,khong,2,0,LBL,Rework,Chi sua track 5 frame 0-19 (chieu dai l=9.50m ve dai Car 3.0-6.0m) va xoa box ma track 90 frame 4-11 (0 diem LiDAR); cam05 sach
+sequence_05,cam01,12,khong,3,0,SNS,Rework,Hieu chinh lai calibration cam01 tu frame 12-19 (dua lech <0.5 deg / ~9 px) va sua trao ID track 3/8 tu frame 15
+sequence_05,cam03,,khong,2,0,LBL,Rework,Chi sua trao ID track 3 va track 8 tu frame 15 (toc do suy dien <50 m/s); cam03 dat calib va dong bo
+sequence_05,cam05,,khong,2,0,LBL,Rework,Chi sua trao ID track 3 va track 8 tu frame 15 (toc do suy dien <50 m/s); cam05 dat calib va dong bo
